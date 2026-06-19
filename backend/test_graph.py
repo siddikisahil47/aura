@@ -1,6 +1,3 @@
-import os
-from dotenv import load_dotenv
-load_dotenv()
 
 import asyncio
 from langchain_core.messages import HumanMessage
@@ -42,7 +39,17 @@ async def test_general_chat():
     assert outputs.get("active_agent") == "chatbot"
     print("✓ General chat routing check passed!")
 
-
+async def test_browser_agent():
+    print("\nTesting browser routing...")
+    from aura.graph import router_node
+    from aura.state import AuraState
+    
+    state = AuraState(messages=[HumanMessage(content="Search Google for python langchain docs")])
+    config = {"configurable": {"thread_id": "test_thread_browser"}}
+    result = await router_node(state, config)
+    print("Router active_agent decision:", result.get("active_agent"))
+    assert result.get("active_agent") == "browser"
+    print("✓ Browser routing check passed!")
 
 async def main():
     test_graph_structure()

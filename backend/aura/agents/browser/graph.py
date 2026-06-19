@@ -1,8 +1,7 @@
-import os
 import json
 import logging
 from typing import Literal, Dict, Any
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain.chat_models import init_chat_model
 from langchain_core.messages import SystemMessage, ToolMessage, AIMessage
 from langchain_core.runnables import RunnableConfig
 from langgraph.graph import StateGraph, START, END
@@ -11,12 +10,17 @@ from langgraph.config import get_stream_writer
 from aura.state import AuraState
 from aura.agents.browser.tools import get_browser_tools, get_stream_port
 from aura.agents.browser.prompts import BROWSER_AGENT_SYSTEM_PROMPT
+from aura.config import settings
 
 logger = logging.getLogger(__name__)
 
 # Initialize the Gemini model
 # Note: Using gemini-3.1-flash-lite per user preference.
-model = ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite", api_key=os.getenv("GOOGLE_API_KEY"))
+model = init_chat_model(
+    model="gemini-3.1-flash-lite",
+    model_provider="google_genai",
+    api_key=settings.google_api_key,
+)
 
 async def initialize_browser_node(state: AuraState, config: RunnableConfig) -> Dict[str, Any]:
     """Node to ensure browser streaming is enabled and the browser is open."""

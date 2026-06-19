@@ -1,18 +1,22 @@
-import os
 import logging
 from typing import Literal, Dict, Any
-from langchain_google_genai import ChatGoogleGenerativeAI
+from langchain.chat_models import init_chat_model
 from langchain_core.messages import SystemMessage, AIMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
 from langgraph.graph import StateGraph, START, END
 
 from aura.state import AuraState
 from aura.agents.browser.graph import browser_agent_graph
+from aura.config import settings
 
 logger = logging.getLogger(__name__)
 
 # Initialize LLM
-model = ChatGoogleGenerativeAI(model="gemini-3.1-flash-lite", api_key=os.getenv("GOOGLE_API_KEY"))
+model = init_chat_model(
+    model="gemini-3.1-flash-lite",
+    model_provider="google_genai",
+    api_key=settings.google_api_key,
+)
 
 # Define Router Prompt
 ROUTER_SYSTEM_PROMPT = """Analyze the user's request and determine the best agent to handle it.
