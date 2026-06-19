@@ -1,0 +1,12 @@
+# Core LangChain/LangGraph packages
+langgraph
+langchain
+langchain-google-genai
+langchain-mcp-adapters
+
+# MCP and data validation
+mcp
+pydantic
+
+# Testing
+pytest
